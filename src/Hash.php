@@ -51,6 +51,7 @@ enum Hash
     #[\NoDiscard]
     public function start(): Incremental
     {
+        /** @psalm-suppress ImpureMethodCall */
         return Incremental::start($this);
     }
 
