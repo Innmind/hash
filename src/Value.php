@@ -26,6 +26,12 @@ final class Value
         return new self($hex);
     }
 
+    #[\NoDiscard]
+    public function equals(self $other): bool
+    {
+        return $this->hex === $other->hex;
+    }
+
     /**
      * @return non-empty-string
      */

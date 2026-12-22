@@ -40,4 +40,38 @@ class FunctionalTest extends TestCase
                 );
             });
     }
+
+    public function testEquals(): BlackBox\Proof
+    {
+        $files = Adapter::mount(Path::of('fixtures/'))
+            ->unwrap()
+            ->root()
+            ->all()
+            ->toList();
+
+        return $this
+            ->forAll(
+                Set::of(...Hash::cases()),
+                Set::of(...$files),
+                Set::of(...$files),
+            )
+            ->filter(static fn($_, $a, $b) => !$a->name()->equals($b->name()))
+            ->prove(function($hash, $file1, $file2) {
+                $this->assertTrue(
+                    $hash->ofFile($file1)->equals(
+                        $hash->ofFile($file1),
+                    ),
+                );
+                $this->assertFalse(
+                    $hash->ofFile($file1)->equals(
+                        $hash->ofFile($file2),
+                    ),
+                );
+                $this->assertFalse(
+                    $hash->ofFile($file2)->equals(
+                        $hash->ofFile($file1),
+                    ),
+                );
+            });
+    }
 }

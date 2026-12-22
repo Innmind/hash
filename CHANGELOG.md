@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `Innmind\Hash\Value::equals()`
+
 ### Changed
 
 - Requires `innmind/static-analysis:~2.1`
