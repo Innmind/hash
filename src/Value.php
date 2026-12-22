@@ -11,25 +11,37 @@ final class Value
     /**
      * @param non-empty-string $hex
      */
-    private function __construct(private string $hex)
-    {
+    private function __construct(
+        private Hash $algorithm,
+        private string $hex,
+    ) {
     }
 
     /**
+     * @internal
      * @psalm-pure
      *
      * @param non-empty-string $hex
      */
     #[\NoDiscard]
-    public static function of(string $hex): self
+    public static function of(string $hex, Hash $algorithm): self
     {
-        return new self($hex);
+        return new self($algorithm, $hex);
     }
 
     #[\NoDiscard]
     public function equals(self $other): bool
     {
+        if ($this->algorithm !== $other->algorithm) {
+            return false;
+        }
+
         return $this->hex === $other->hex;
+    }
+
+    public function algorithm(): Hash
+    {
+        return $this->algorithm;
     }
 
     /**
