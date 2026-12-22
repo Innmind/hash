@@ -2,7 +2,10 @@
     "name": "innmind/hash",
     "type": "library",
     "description": "Files incremental hash",
-    "keywords": ["hash", "file"],
+    "keywords": [
+        "hash",
+        "file"
+    ],
     "homepage": "http://github.com/innmind/hash",
     "license": "MIT",
     "authors": [
