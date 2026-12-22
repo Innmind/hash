@@ -5,10 +5,13 @@
 ### Added
 
 - `Innmind\Hash\Value::equals()`
+- `Innmind\Hash\Value::algorithm()`
 
 ### Changed
 
 - Requires `innmind/static-analysis:~2.1`
+- `Innmind\Hash\Incremental::start()` is now internal
+- `Innmind\Hash\Value::of()` is now internal
 
 ## 2.1.0 - 2026-08-09
 

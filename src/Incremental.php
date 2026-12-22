@@ -7,14 +7,19 @@ use Innmind\Immutable\Str;
 
 final class Incremental
 {
-    private function __construct(private \HashContext $context)
-    {
+    private function __construct(
+        private Hash $algorithm,
+        private \HashContext $context,
+    ) {
     }
 
+    /**
+     * @internal
+     */
     #[\NoDiscard]
     public static function start(Hash $hash): self
     {
-        return new self(\hash_init($hash->toString()));
+        return new self($hash, \hash_init($hash->toString()));
     }
 
     /**
@@ -41,6 +46,6 @@ final class Incremental
     #[\NoDiscard]
     public function finish(): Value
     {
-        return Value::of(\hash_final($this->context));
+        return Value::of(\hash_final($this->context), $this->algorithm);
     }
 }
